@@ -1,17 +1,6 @@
 #include <stdio.h>
 #include <math.h>
 
-// Define the example function F
-double F(double x) {
-    return sin(x);
-}
-
-// Implement the numerical derivative function
-double f(double x) {
-    double h = 1e-6; // A small step size
-    return (F(x + h) - F(x - h)) / (2 * h); // Central difference formula
-}
-
 // Implement the numerical derivative function
 double ff(double x, double (*F)(double)) {
     double h = 1e-6; // A small step size

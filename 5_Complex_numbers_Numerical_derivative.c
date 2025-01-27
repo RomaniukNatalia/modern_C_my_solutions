@@ -19,7 +19,8 @@ double complex ffc(double complex x, double complex (*F)(double complex)) {
 }
 
 int main() {
-    double complex z = M_PI / 4 + I * M_PI / 4; // Example point (π/4 + iπ/4)
+    //double complex z = M_PI / 4 + I * M_PI / 4; // Example point (π/4 + iπ/4)
+    double complex z = CMPLX(M_PI / 4, M_PI / 4); //macro to create complex constants
     /*The functions ccos, csin, and csqrt are the complex number counterparts of the standard cos,
      sin, and sqrt functions used for real numbers. These functions are part of the C standard library 
      for handling complex numbers, which is defined in <complex.h>.
@@ -30,19 +31,22 @@ int main() {
     printf("Numerical derivative of csin(z) at z = %.6f + %.6f * I: csin'(z) = %.6f + %.6f * I\n", creal(z), cimag(z), creal(ffc(z, csin)), cimag(ffc(z, csin)));
 
     // Print the exact derivative for comparison
-    printf("Exact derivative at z = %.6f + %.6f * I: csin'(z) = ccos(z) = %.6f + %.6f * I\n\n", creal(z), cimag(z), creal(ccos(z)), cimag(ccos(z)));
+    double complex exact_csin = ccos(z);
+    printf("Exact derivative at z = %.6f + %.6f * I: csin'(z) = ccos(z) = %.6f + %.6f * I\n\n", creal(z), cimag(z), creal(exact_csin), cimag(exact_csin));
 
     // Print the numerical derivative in the complex domain
     printf("Numerical derivative of ccos(z) at z = %.6f + %.6f * I: ccos'(z) = %.6f + %.6f * I\n", creal(z), cimag(z), creal(ffc(z, ccos)), cimag(ffc(z, ccos)));
 
     // Print the exact derivative for comparison
-    printf("Exact derivative at z = %.6f + %.6f * I: ccos'(z) = -csin(z) = %.6f + %.6f * I\n\n", creal(z), cimag(z), creal(-csin(z)), cimag(-csin(z)));
+    double complex exact_ccos = -csin(z);
+    printf("Exact derivative at z = %.6f + %.6f * I: ccos'(z) = -csin(z) = %.6f + %.6f * I\n\n", creal(z), cimag(z), creal(exact_ccos), cimag(exact_ccos));
 
     // Print the numerical derivative in the complex domain
     printf("Numerical derivative of csqrt(z) at z = %.6f + %.6f * I: csqrt'(z) = %.6f + %.6f * I\n", creal(z), cimag(z), creal(ffc(z, csqrt)), cimag(ffc(z, csqrt)));
 
     // Print the exact derivative for comparison
-    printf("Exact derivative at z = %.6f + %.6f * I: csqrt'(z) = 1 / (2 * csqrt(z)) = %.6f + %.6f * I\n", creal(z), cimag(z), creal(1 / (2 * csqrt(z))), cimag(1 / (2 * csqrt(z))));
+    double complex exact_csqrt = 1.0 / (2.0 * csqrt(z));
+    printf("Exact derivative at z = %.6f + %.6f * I: csqrt'(z) = 1 / (2 * csqrt(z)) = %.6f + %.6f * I\n", creal(z), cimag(z), creal(exact_csqrt), cimag(exact_csqrt));
 
     return 0;
 }

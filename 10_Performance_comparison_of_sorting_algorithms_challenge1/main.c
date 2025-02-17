@@ -71,7 +71,15 @@ int main() {
     int data_sizes[] = {100, 1000, 10000, 100000, 1000000};  // Adjust based on available memory and requirements
     int num_sizes = sizeof(data_sizes) / sizeof(data_sizes[0]);
 
-    printf("%-10s | %-15s | %-15s | %-15s\n", "Data Size", "Quicksort Time", "Mergesort Time", "N log N");
+    FILE *file = fopen("sorting_times.dat", "w");
+    if (file == NULL) {
+        fprintf(stderr, "Error opening file\n");
+        return 1;
+    }
+
+    fprintf(file, "# Data Size (N) | Quicksort Time | Mergesort Time | N*log(N)\n");
+
+    printf("%-13s | %-15s | %-15s | %-15s\n", "Data Size (N)", "Quicksort Time", "Mergesort Time", "N*log(N)");
     printf("---------------------------------------------------------------\n");
 
     for (int i = 0; i < num_sizes; i++) {
@@ -80,9 +88,11 @@ int main() {
 
         double n_log_n = data_sizes[i] * log2(data_sizes[i]);
 
-        printf("%-10d | %-15.6f | %-15.6f | %-15.6f\n", data_sizes[i], quicksort_time, mergesort_time, n_log_n);
+        fprintf(file, "%d %.6f %.6f %.6f\n", data_sizes[i], quicksort_time, mergesort_time, n_log_n);
+        printf("%-13d | %-15.6f | %-15.6f | %-15.6f\n", data_sizes[i], quicksort_time, mergesort_time, n_log_n);
     }
 
+    fclose(file);
     return 0;
 }
 
@@ -90,3 +100,4 @@ int main() {
 //You can compile this program with the following command:
 //gcc -Wall -Wextra -o mergesort_quicksort_strings mergesort_string_iterative.c quicksort_string_recursive.c main.c -lm
 //./mergesort_quicksort_strings
+//gnuplot plot_sorting_times.gnuplot

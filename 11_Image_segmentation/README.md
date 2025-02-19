@@ -46,7 +46,7 @@ To compile and run the code, use the following command:
 g++ main.cpp convert_and_segment.cpp union-find.c -o convert_and_segment `pkg-config --cflags --libs opencv`
 ./convert_and_segment
 ```
-## Link to images:
+## Links to images:
 1) [abstract](https://pixabay.com/illustrations/abstract-background-hexagonal-5035370/)
 2) [tree](https://www.pexels.com/photo/big-tree-photo-922610/)
 3) [flowers](https://www.pexels.com/photo/monochrome-photo-of-flowers-1624630/)

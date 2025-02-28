@@ -23,4 +23,4 @@ gcc -o main main.c double_linked_list.c
 ./main
 ```
 See my solution
-![P487_Exercise15_Doubly_Linked_Linear_List](https://github.com/RomaniukNatalia/a-book-on-C-my-solutions/tree/main/Ch_10_Structures_and_List_Processing/P487_Exercise15_Doubly_Linked_Linear_List)
+[P487_Exercise15_Doubly_Linked_Linear_List](https://github.com/RomaniukNatalia/a-book-on-C-my-solutions/tree/main/Ch_10_Structures_and_List_Processing/P487_Exercise15_Doubly_Linked_Linear_List)

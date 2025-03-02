@@ -3,7 +3,7 @@ set terminal png size 1024, 768
 set output 'newton_method_x3_3x_1.png'
 
 # Set the title and labels
-set title 'Newton's Method Demonstration for f(x) = x^3 - 3x + 1'
+set title "Newton's Method Demonstration for f(x) = x^3 - 3x + 1"
 set xlabel 'x'
 set ylabel 'y'
 

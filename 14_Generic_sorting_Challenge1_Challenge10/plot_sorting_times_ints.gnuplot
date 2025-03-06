@@ -17,7 +17,7 @@ set style line 2 lc rgb '#FFA500' lt 1 lw 2 pt 7   # Orange for qsort Time
 set style line 3 lc rgb '#00FF00' lt 1 lw 2 pt 7   # Green for Quicksort Time
 set style line 4 lc rgb '#0000FF' lt 1 lw 2 pt 7   # Blue for Mergesort Time
 
-plot 'sorting_times.dat' using 1:4 with linespoints linestyle 1 title 'N log N', \
-     'sorting_times.dat' using 1:2 with linespoints linestyle 2 title 'qsort Time', \
-     'sorting_times.dat' using 1:3 with linespoints linestyle 3 title 'Quicksort Time', \
-     'sorting_times.dat' using 1:5 with linespoints linestyle 4 title 'Mergesort Time'
+plot 'output/sorting_times_ints.dat' using 1:5 with linespoints linestyle 1 title 'N log N', \
+     'output/sorting_times_ints.dat' using 1:2 with linespoints linestyle 2 title 'qsort Time', \
+     'output/sorting_times_ints.dat' using 1:3 with linespoints linestyle 3 title 'Quicksort Time', \
+     'output/sorting_times_ints.dat' using 1:4 with linespoints linestyle 4 title 'Mergesort Time'

@@ -41,6 +41,7 @@ This code generates random input data arrays for different data sizes. Choose th
 ### Output
 This version of the program prints the comparison results in a table format, making it easy to observe the execution times and the theoretical N*log(⁡N) values:
 - ***Data Size***: The size of the dataset.
+- ***qsort Time***: The execution time for qsort (C library function).
 - ***Quicksort Time***: The execution time for quicksort.
 - ***Mergesort Time***: The execution time for mergesort.
 - ***N\*log(N)***: The theoretical N*log(⁡N) value for comparison.
@@ -70,7 +71,7 @@ gnuplot output/plot_sorting_times_ints.gnuplot
 gnuplot output/plot_sorting_times_strings.gnuplot
 ```
 As we can see, for all algorithms and both types (integers and strings), a behavior is proportional to ***N\*log(N)***, where ***N*** is the number of elements that are sorted. See the following plot
-![output/sorting_times_ints.png]()
+![output/sorting_times_ints.png](https://github.com/RomaniukNatalia/modern_C_my_solutions/blob/main/14_Generic_sorting_Challenge1_Challenge10/output/sorting_times_ints.png)
 
-![output/sorting_times_strings.png]()
+![output/sorting_times_strings.png](https://github.com/RomaniukNatalia/modern_C_my_solutions/blob/main/14_Generic_sorting_Challenge1_Challenge10/output/sorting_times_strings.png)
 

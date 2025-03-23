@@ -1,6 +1,6 @@
-**Challenge 16 (Text processing in streams).** For text processing in streams, can you read
+**Challenge 16 (Text processing in streams).** *For text processing in streams, can you read
 on stdin, dump modified text on ***stdout*** and report diagnostics on ***stderr***? Count the
-occurrences of a list of words? Count the occurrences of a regexp? Replace all occurrences of a
+occurrences of a list of words? Count the occurrences of a ***regexp***? Replace all occurrences of a
 word with another?*
 
 ## Code overview

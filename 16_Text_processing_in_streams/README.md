@@ -38,7 +38,6 @@ This file demonstrates the functionalities with examples:
 4. Reporting diagnostics and handling interruptions.
 
 ## Compiling and Running the Code
-You can compile this program with:
 ```sh
 gcc -o main main.c matchPosixClassCharsAndWords.c countOccurrences.c extractSubstringsGeneric.c replacePosixClassCharsOrWords.c -lm
 ./main
@@ -53,43 +52,67 @@ ENTER A STRING: on stdin, dump modified text on stdout, and report diagnostics o
 |--------------------------------------------------------------------------------|
 |I. Read on stdin, dump modified text on stdout, and report diagnostics on stderr|
 |--------------------------------------------------------------------------------|
-ENTER A STRING: on stdin, dump modified text on stdout, and report diagnostics on stderr? Count the
-MODIFIED STRING: "MODIFIED STRING: on stdin, dump modified text on stdout, and report diagnostics on stderr? Count the"
+ENTER A STRING: Invoice Number: INV-9876/2025# | Customer: Jane_Smith@shop.shop.shop.co | Order Code: Product-Product-456!$ | Order Date: 2025-03-23 15:30:45 | Delivery Status: Delivered, delivered, DELIVERED! || Invoice Number: BXN-1234/2025# | Customer: alice.alice@wonderland.wonderland.co | Order Code: Magic-Magic-Magic-789!$ | Order Date: 2025-03-23 16:45:12 | Delivery Status: Pending, pending, PENDING!
+MODIFIED STRING: "MODIFIED STRING: Invoice Number: INV-9876/2025# | Customer: Jane_Smith@shop.shop.shop.co | Order Code: Product-Product-456!$ | Order Date: 2025-03-23 15:30:45 | Delivery Status: Delivered, delivered, DELIVERED! || Invoice Number: BXN-1234/2025# | Customer: alice.alice@wonderland.wonderland.co | Order Code: Magic-Magic-Magic-789!$ | Order Date: 2025-03-23 16:45:12 | Delivery Status: Pending, pending, PENDING!"
 |-----------------------------------------------------|
 |II. Count the occurrences of each word in the string|
 |-----------------------------------------------------|
-Number of unique words: 12
+Number of unique words: 36
 
 Occurrences of each word in the string: 
-The word [on] occurs [3] times
-The word [stdin] occurs [1] times
-The word [dump] occurs [1] times
-The word [modified] occurs [1] times
-The word [text] occurs [1] times
-The word [stdout] occurs [1] times
-The word [and] occurs [1] times
-The word [report] occurs [1] times
-The word [diagnostics] occurs [1] times
-The word [stderr] occurs [1] times
-The word [Count] occurs [1] times
-The word [the] occurs [1] times
+The word [Invoice] occurs [2] times
+The word [Number] occurs [2] times
+The word [INV] occurs [1] times
+The word [9876] occurs [1] times
+The word [2025] occurs [4] times
+The word [Customer] occurs [2] times
+The word [Jane] occurs [1] times
+The word [Smith] occurs [1] times
+The word [shop] occurs [3] times
+The word [co] occurs [2] times
+The word [Order] occurs [4] times
+The word [Code] occurs [2] times
+The word [Product] occurs [2] times
+The word [456] occurs [1] times
+The word [Date] occurs [2] times
+The word [03] occurs [2] times
+The word [23] occurs [2] times
+The word [15] occurs [1] times
+The word [30] occurs [1] times
+The word [45] occurs [2] times
+The word [Delivery] occurs [2] times
+The word [Status] occurs [2] times
+The word [Delivered] occurs [1] times
+The word [delivered] occurs [1] times
+The word [DELIVERED] occurs [1] times
+The word [BXN] occurs [1] times
+The word [1234] occurs [1] times
+The word [alice] occurs [2] times
+The word [wonderland] occurs [2] times
+The word [Magic] occurs [3] times
+The word [789] occurs [1] times
+The word [16] occurs [1] times
+The word [12] occurs [1] times
+The word [Pending] occurs [1] times
+The word [pending] occurs [1] times
+The word [PENDING] occurs [1] times
 
 |---------------------------------------------------|
 |III. Replace all occurrences of a word with another|
 |---------------------------------------------------|
-The word "on" will be replaced by a new word "words[0]"
-The word "stdin" will be replaced by a new word "words[1]"
-The word "dump" will be replaced by a new word "words[2]"
-The word "the" will be replaced by a new word "words[wordCount - 1]"
-NEW STRING: "words[0] words[1], words[2] modified text words[0] stdout, and report diagnostics words[0] stderr? Count words[wordCount - 1]"
+The word "Invoice" will be replaced by a new word "words[0]"
+The word "Number" will be replaced by a new word "words[1]"
+The word "INV" will be replaced by a new word "words[2]"
+The word "PENDING" will be replaced by a new word "words[wordCount - 1]"
+NEW STRING: "words[0] words[1]: words[2]-9876/2025# | Customer: Jane_Smith@shop.shop.shop.co | Order Code: Product-Product-456!$ | Order Date: 2025-03-23 15:30:45 | Delivery Status: Delivered, delivered, DELIVERED! || words[0] words[1]: BXN-1234/2025# | Customer: alice.alice@wonderland.wonderland.co | Order Code: Magic-Magic-Magic-789!$ | Order Date: 2025-03-23 16:45:12 | Delivery Status: Pending, pending, words[wordCount - 1]!"
 
 |------------------------------------------------------------------------------------------------------|
 |IV. Replace all counted occurrences of a characters (from POSIX character classes) with custom strings|
 |------------------------------------------------------------------------------------------------------|
 Patterns, their numbers of occurrences and the new words for replacement: 
-The pattern [[:digit:]] occurs [0] times and will be replaced by a new word "Digit"
-The pattern [[:lower:]] occurs [66] times and will be replaced by a new word "Lower"
-The pattern [[:upper:]] occurs [1] times and will be replaced by a new word "Upper"
-The pattern [[:punct:]] occurs [3] times and will be replaced by a new word "Punct"
-NEW STRING: "LowerLower LowerLowerLowerLowerLowerPunct LowerLowerLowerLower LowerLowerLowerLowerLowerLowerLowerLower LowerLowerLowerLower LowerLower LowerLowerLowerLowerLowerLowerPunct LowerLowerLower LowerLowerLowerLowerLowerLower LowerLowerLowerLowerLowerLowerLowerLowerLowerLowerLower LowerLower LowerLowerLowerLowerLowerLowerPunct UpperLowerLowerLowerLower LowerLowerLower"
+The pattern [[:digit:]] occurs [50] times and will be replaced by a new word "Digit"
+The pattern [[:lower:]] occurs [195] times and will be replaced by a new word "Lower"
+The pattern [[:upper:]] occurs [49] times and will be replaced by a new word "Upper"
+The pattern [[:punct:]] occurs [58] times and will be replaced by a new word "Punct"
+NEW STRING: "UpperLowerLowerLowerLowerLowerLower UpperLowerLowerLowerLowerLowerPunct UpperUpperUpperPunctDigitDigitDigitDigitPunctDigitDigitDigitDigitPunct Punct UpperLowerLowerLowerLowerLowerLowerLowerPunct UpperLowerLowerLowerPunctUpperLowerLowerLowerLowerPunctLowerLowerLowerLowerPunctLowerLowerLowerLowerPunctLowerLowerLowerLowerPunctLowerLower Punct UpperLowerLowerLowerLower UpperLowerLowerLowerPunct UpperLowerLowerLowerLowerLowerLowerPunctUpperLowerLowerLowerLowerLowerLowerPunctDigitDigitDigitPunctPunct Punct UpperLowerLowerLowerLower UpperLowerLowerLowerPunct DigitDigitDigitDigitPunctDigitDigitPunctDigitDigit DigitDigitPunctDigitDigitPunctDigitDigit Punct UpperLowerLowerLowerLowerLowerLowerLower UpperLowerLowerLowerLowerLowerPunct UpperLowerLowerLowerLowerLowerLowerLowerLowerPunct LowerLowerLowerLowerLowerLowerLowerLowerLowerPunct UpperUpperUpperUpperUpperUpperUpperUpperUpperPunct PunctPunct UpperLowerLowerLowerLowerLowerLower UpperLowerLowerLowerLowerLowerPunct UpperUpperUpperPunctDigitDigitDigitDigitPunctDigitDigitDigitDigitPunct Punct UpperLowerLowerLowerLowerLowerLowerLowerPunct LowerLowerLowerLowerLowerPunctLowerLowerLowerLowerLowerPunctLowerLowerLowerLowerLowerLowerLowerLowerLowerLowerPunctLowerLowerLowerLowerLowerLowerLowerLowerLowerLowerPunctLowerLower Punct UpperLowerLowerLowerLower UpperLowerLowerLowerPunct UpperLowerLowerLowerLowerPunctUpperLowerLowerLowerLowerPunctUpperLowerLowerLowerLowerPunctDigitDigitDigitPunctPunct Punct UpperLowerLowerLowerLower UpperLowerLowerLowerPunct DigitDigitDigitDigitPunctDigitDigitPunctDigitDigit DigitDigitPunctDigitDigitPunctDigitDigit Punct UpperLowerLowerLowerLowerLowerLowerLower UpperLowerLowerLowerLowerLowerPunct UpperLowerLowerLowerLowerLowerLowerPunct LowerLowerLowerLowerLowerLowerLowerPunct UpperUpperUpperUpperUpperUpperUpperPunct"
 ```

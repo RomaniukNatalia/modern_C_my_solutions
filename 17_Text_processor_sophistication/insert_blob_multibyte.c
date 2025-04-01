@@ -4,8 +4,22 @@
 void insert_blob_multibyte(blob **head, const wchar_t *text) {
     // Create a new blob
     blob *new_blob = (blob *)malloc(sizeof(blob));
-    wcsncpy(new_blob->text, text, sizeof(new_blob->text) / sizeof(wchar_t) - 1);// Copy the text
-    new_blob->text[sizeof(new_blob->text) / sizeof(wchar_t) - 1] = L'\0';// Null-terminate the string
+    if (new_blob == NULL) {
+        fwprintf(stderr, L"Memory allocation failed for new blob.\n");
+        return;
+    }
+
+    // Allocate memory for the text
+    new_blob->text = (wchar_t *)malloc((wcslen(text) + 1) * sizeof(wchar_t));
+    if (new_blob->text == NULL) {
+        fwprintf(stderr, L"Memory allocation failed for new text.\n");
+        free(new_blob);
+        return;
+    }
+
+    // Copy the text
+    wcscpy(new_blob->text, text);
+
     new_blob->next = NULL;
     new_blob->prev = NULL;
 

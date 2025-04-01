@@ -1,12 +1,12 @@
 #include "headers.h"
 
 // Function to delete duplicate blobs from the list (wide character version)
-void delete_duplicates_multibyte(blob **head) {
-    if (*head == NULL) {
+void delete_duplicates_multibyte(blob *head) {
+    if (head == NULL) {
         return;
     }
 
-    blob *current = *head;
+    blob *current = head;
     while (current != NULL) {
         blob *runner = current->next;
         while (runner != NULL) {
@@ -22,6 +22,7 @@ void delete_duplicates_multibyte(blob **head) {
                     duplicate->next->prev = duplicate->prev;
                 }
 
+                free(duplicate->text);
                 free(duplicate);
             } else {
                 runner = runner->next;

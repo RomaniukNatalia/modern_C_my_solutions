@@ -1,8 +1,8 @@
 #include "headers.h"
 
 // Function to split text into blobs, one per line (wide character version)
-void split_text_into_blobs_multybite(blob **head, const wchar_t *text) {
-    wchar_t buffer[256];// Wide character buffer
+void split_text_into_blobs_multibyte(blob **head, const wchar_t *text) {
+    wchar_t buffer[BUF_SIZE];// Wide character buffer
     int i = 0;
 
     while (*text) {

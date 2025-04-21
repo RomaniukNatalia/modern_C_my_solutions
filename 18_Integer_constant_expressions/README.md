@@ -1,11 +1,7 @@
 **Challenge 18 (Integer constant expressions).** *Macros that test an expression for a certain feature without evaluating it can be helpful to distinguish taken branches of code at compilation time. Therefore, in following, the macros you write should never evaluate their argument and, in general, by themselves, result in an integer constant expression of type bool:*
-*• Write **`is_null_pointer_constant`** to test an expression **`X`** (that is either a zero integer constant or a **`void*`** pointer) if it is a null pointer constant. Use the fact that an expression of the form* 
-```C
-true ? (struct toto*)0 : (X)
-```
-*has type **`struct toto*`** if **`X`** is a null pointer constant but type **`void*`** if **`X`** is a pointer of type **`void*`** that is not a null pointer constant.*
-*• Write **`is_zero_ice`** that detects whether the argument is an integer constant expression of value zero (**`ICEV0`**). Use the fact that such an **`ICEV0`** is a null pointer constant if it is cast to **`void*`** and that any other integer expression, even if cast to **`void*`**, is never a null pointer constant.*
-*• Write **`isice`** that detects whether the argument is an integer constant expression.*
+- *Write **`is_null_pointer_constant`** to test an expression **`X`** (that is either a zero integer constant or a **`void*`** pointer) if it is a null pointer constant. Use the fact that an expression of the form* `true ? (struct toto*)0 : (X)` *has type **`struct toto*`** if **`X`** is a null pointer constant but type **`void*`** if **`X`** is a pointer of type **`void*`** that is not a null pointer constant.*
+- *Write **`is_zero_ice`** that detects whether the argument is an integer constant expression of value zero (**`ICEV0`**). Use the fact that such an **`ICEV0`** is a null pointer constant if it is cast to **`void*`** and that any other integer expression, even if cast to **`void*`**, is never a null pointer constant.*
+- *Write **`isice`** that detects whether the argument is an integer constant expression.*
 
 # Macro Utilities: Detecting Null Pointer Constants and Integer Constant Expressions
 
@@ -44,7 +40,6 @@ An **Integer Constant Expression of Value 0 (ICEV0)** is a subset of ICE, where 
 - **Version 1:** Uses `__builtin_constant_p` to check if `X` is a constant expression.
 - **Version 2 (Current):** Incorporates `_Generic` for type-checking and constant evaluation.
 
----
 ## Compilation and Execution
 
    ```bash

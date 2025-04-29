@@ -43,7 +43,7 @@ An **Integer Constant Expression of Value 0 (ICEV0)** is a subset of ICE, where 
 ## Compilation and Execution
 
    ```bash
-   gcc -o macros macros.c
+   gcc -o macros main.c
    ./macros
    ```
 

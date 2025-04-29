@@ -1,7 +1,7 @@
 **Challenge 19 (Type traits).** *The typeof operator and _Generic in combination are quite powerful and can be used to provide type traits—that is, operations that can be used at compile time to query certain properties of types. This then allows us to implement type-generic features (such as the maximum or minimum of two values) more efficiently if the types of argument values fulfill certain conditions. In the following, the type-trait macros that you write should be able to accept as the argument XT either an expression (without exposed comma) or a type name and result in values of type bool that are themselves integer constant expressions:*
  - **I.** *As a warmup, write a macro **`tozero`** that uses **`typeof`** to provide a zero of the type of a given arithmetic expression or type name and a similar one **`tonull`** that provides a null pointer for pointer expressions or types. The result should never evaluate the argument **`XT`** and be an integer, arithmetic, or address constant expression, respectively, regardless of the circumstances.*
-- **II.** **C23** *has many integer types (at least 139), so a complete listing of these types in generic selections is not feasible. Use **`tozero`** and **`is_zero_ice`** from [challenge 18]{https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/18_Integer_constant_expressions} to test whether XT has an integer type **`isinteger`**.*
-- **III.** *Use **`isice`** from [challenge 18]{https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/18_Integer_constant_expressions} to detect whether **`XT`** is a **`VLA`**, **`isvla`**. Use the fact that **`sizeof`** for a **`VLA`** is never an integer constant expression.*
+- **II.** **C23** *has many integer types (at least 139), so a complete listing of these types in generic selections is not feasible. Use **`tozero`** and **`is_zero_ice`** from [Challenge 18](https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/18_Integer_constant_expressions) to test whether XT has an integer type **`isinteger`**.*
+- **III.** *Use **`isice`** [Challenge 18](https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/18_Integer_constant_expressions) to detect whether **`XT`** is a **`VLA`**, **`isvla`**. Use the fact that **`sizeof`** for a **`VLA`** is never an integer constant expression.*
 - **IV.** *For pointer types, write macros that test whether the target type is const- or volatile-qualified (**`is_const_target`** and **`is_volatile_target`**, respectively). Use these macros to test whether the argument itself is qualified, **`is_const`** and **`is_volatile`**.*
 - **V.** *Write a macro **`is_potentially_negative`** that checks whether the type may admit negative values. Test your macro on signed and unsigned integer types, **char**, and real floating point types.*
 - **VI.** *Write macros **`issigned`** and **`isunsigned`** that check whether the type is signed or unsigned, respectively. Floating point types, pointers, or **char** should never be identified as signed or unsigned.*
@@ -41,70 +41,47 @@ This project provides a set of preprocessor macros for analyzing type traits in 
 
 ## Macros Overview
 
-## I.1. `tozero(XT)`
+### I.1. `tozero(XT)`
 - **Purpose:** Provides a zero value of the same type as `XT`.
-- **Version 1:** Uses `typeof(XT)` for type preservation.
-- **Version 2 (Current):** Ensures correct type matching using `typeof(XT)`, avoiding errors.
-
-## I.2. `tonull(XT)`
+- **Version 1 (Current):** Uses `typeof(XT)` for type preservation.
+### I.2. `tonull(XT)`
 - **Purpose:** Provides a `NULL` pointer value of the same type as `XT`.
-- **Version 1:** Uses `typeof(XT)` for accurate type representation.
-- **Version 2 (Current):** Maintains type compatibility while ensuring `NULL` safety.
-
-## II. `isinteger(XT)`
+- **Version 1 (Current):** Uses `typeof(XT)` for accurate type representation.
+### II. `isinteger(XT)`
 - **Purpose:** Checks if `XT` has an integer type.
 - **Version 1:** Uses `__builtin_types_compatible_p` to match integer types.
-- **Version 2 (Current):** Uses `_Generic` for a more structured type-checking mechanism.
-
-## III. `isvla(XT)`
+- **Version 2 (Current):** Uses `_Generic` and `is_zero_ice` for a more structured type-checking mechanism.
+### III. `isvla(XT)`
 - **Purpose:** Detects if `XT` is a **Variable Length Array (VLA)**.
-- **Version 1:** Uses `sizeof(XT)` and `isice(sizeof(XT))` for analysis.
+- **Version 1:** Uses `sizeof(XT)`, `isice(sizeof(XT))`, and `__builtin_types_compatible_p` for analysis.
 - **Version 2 (Current):** Simplified version leveraging `__builtin_constant_p` for improved accuracy.
-
-## IV.1. `is_const_target(XT)`
+### IV.1. `is_const_target(XT)`
 - **Purpose:** Checks if the target type of a pointer is `const`.
-- **Version 1:** Uses `__builtin_types_compatible_p` for verification.
-- **Version 2 (Current):** Optimized detection using `__typeof__(*(XT))*`.
-
-## IV.2. `is_volatile_target(XT)`
+- **Version 1 (Current):** Uses `__builtin_types_compatible_p` and `__typeof__(*(XT))*` for verification.
+### IV.2. `is_volatile_target(XT)`
 - **Purpose:** Checks if the target type of a pointer is `volatile`.
-- **Version 1:** Uses `__builtin_types_compatible_p` for volatile type checks.
-- **Version 2 (Current):** Ensures precise matching using `__typeof__(*(XT))*`.
-
-## IV.3. `is_const(ptr)`
+- **Version 1 (Current):** Uses `__builtin_types_compatible_p` for volatile type checks. Ensures precise matching using `__typeof__(*(XT))*`.
+### IV.3. `is_const(ptr)`
 - **Purpose:** Determines whether the argument itself is `const`.
-- **Version 1:** Relies on pointer referencing.
-- **Version 2 (Current):** Simplifies by using `is_const_target(&(ptr))`.
-
-## IV.4. `is_volatile(ptr)`
+- **Version 1 (Current):** Relies on pointer referencing. Simplifies by using `is_const_target(&(ptr))`.
+### IV.4. `is_volatile(ptr)`
 - **Purpose:** Determines whether the argument itself is `volatile`.
-- **Version 1:** Uses pointer referencing.
-- **Version 2 (Current):** Calls `is_volatile_target(&(ptr))` for improved precision.
-
-## V. `is_potentially_negative(T)`
+- **Version 1 (Current):** Uses pointer referencing. Calls `is_volatile_target(&(ptr))` for improved precision.
+### V. `is_potentially_negative(T)`
 - **Purpose:** Determines if a type may represent negative values.
-- **Version 1:** Uses direct comparisons between `0` and `(T)-1`.
-- **Version 2 (Current):** Refined logic based on modulo arithmetic effects.
-
-## VI.1. `issigned(T)`
+- **Version 1 (Current):** Uses direct comparisons between `(T)0` and `(T)-1`. Refined logic based on modulo arithmetic effects.
+### VI.1. `issigned(T)`
 - **Purpose:** Evaluates if `T` is a signed integer type.
-- **Version 1:** Uses `_Generic` with signed types.
-- **Version 2 (Current):** Preserves signed detection using structured type-matching.
-
-## VI.2. `isunsigned(T)`
+- **Version 1 (Current):** Uses `_Generic` with signed and unsigned types. Preserves signed detection using structured type-matching.
+### VI.2. `isunsigned(T)`
 - **Purpose:** Evaluates if `T` is an unsigned integer type.
-- **Version 1:** Uses `_Generic` with unsigned types.
-- **Version 2 (Current):** Optimized version using structured type checking.
-
-## VII.1. `is_void_target(ptr)`
+- **Version 1 (Current):** Uses `_Generic` with signed and unsigned types. Optimized version using structured type checking.
+### VII.1. `is_void_target(ptr)`
 - **Purpose:** Checks if `ptr` is a pointer to `void`.
-- **Version 1:** Uses `_Generic` to match `void *`.
-- **Version 2 (Current):** Refines type detection by including `const/volatile void *`.
-
-## VII.2. `is_void(expr)`
+- **Version 1 (Current):** Uses `_Generic` to match `void *`. Refines type detection by including `const/volatile void *`.
+### VII.2. `is_void(expr)`
 - **Purpose:** Determines if `expr` has type `void`.
-- **Version 1:** Uses `__builtin_types_compatible_p` to compare with `void`.
-- **Version 2 (Current):** Ensures correctness with refined type checking.
+- **Version 1 (Current):** Uses `__builtin_types_compatible_p` to compare with `void`. Ensures correctness with refined type checking.
 
 ## Compilation and Execution
 

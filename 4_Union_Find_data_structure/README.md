@@ -25,6 +25,7 @@ Union-Find is a powerful structure for managing partitions of a set. Each elemen
 
 The implementation provides these functions:
 
+<<<<<<< HEAD
 - **`initialize`**  
   Sets up an array so that each element is its own parent, representing a singleton partition.
 
@@ -41,6 +42,23 @@ The implementation provides these functions:
   Merges the subsets containing two elements by linking their roots. Depending on the union sequence, path compression techniques help keep the trees shallow. This implementation uses a combination of `find_replace` and an optional `find_compress` to keep the trees short.
 
 
+=======
+- **`void initialize(size_t parent[], size_t n)`**  
+  Sets up an array so that each element is its own parent, representing a singleton partition.
+
+- **`size_t find(size_t parent[], size_t i)`**  
+  Recursively locates and returns the representative (root) of the set containing a given element.
+
+- **`void find_replace(size_t parent[], size_t i)`**  
+  Walks the path up to the root and updates all entries so that they point directly to the root. This effectively flattens the tree along that path.
+
+- **`void find_compress(size_t parent[], size_t i)`**  
+  Similarly compresses the path from a given element to its root by updating the intermediate pointers, reducing future lookup times.
+
+- **`void union_sets(size_t parent[], size_t x, size_t y)`**  
+  Merges the subsets containing two elements by linking their roots. Depending on the union sequence, path compression techniques help keep the trees shallow. This implementation uses a combination of `find_replace` and an optional `find_compress` to keep the trees short.
+
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
 ## Files Overview
 
 ### 1. 4_Union_Find_data_structure_8.c
@@ -57,6 +75,10 @@ This example demonstrates the usage of the Union-Find implementation with union 
 
 Let the subset {0, 1, .. 9} be represented as below and find() is called
 for element 3.
+<<<<<<< HEAD
+=======
+```plaintext
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
              9
          /   |   \  
         4    5    6
@@ -66,16 +88,28 @@ for element 3.
     3
    / \         
   1   2
+<<<<<<< HEAD
 When find() is called for 3, we traverse up and find 9 as representative
 of this subset. With path compression, we also make 3 and 0 as the child of 9 so 
 that when find() is called next time for 0, 1, 2 or 3, the path to root is reduced.
+=======
+```
+When find() is called for 3, we traverse up and find 9 as representative
+of this subset. With path compression, we also make 3 and 0 as the child of 9 so 
+that when find() is called next time for 0, 1, 2 or 3, the path to root is reduced.
+```plaintext
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
 
         --------9-------
       /   /    /  \      \
      0   4    5    6       3 
                   /  \    /  \
                  7    8   1   2
+<<<<<<< HEAD
 */
+=======
+```
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
 
 ### 2. 4_Union_Find_data_structure_13.c
 

@@ -15,6 +15,7 @@ Additionally, utility functions are provided for printing vectors and matrices.
 
 The code includes the following key functions:
 
+<<<<<<< HEAD
 - **`vector_to_vector_product`**  
   Calculates the dot product of two vectors of equal size by summing the product of their corresponding elements.
 
@@ -22,15 +23,31 @@ The code includes the following key functions:
   Multiplies a matrix by a vector. For each row of the matrix, it computes the dot product with the vector, yielding a result vector.
 
 - **`gaussian_elimination`**  
+=======
+- **`double vector_to_vector_product(size_t size, double vector1[static size], double vector2[static size])`**  
+  Calculates the dot product of two vectors of equal size by summing the product of their corresponding elements.
+
+- **`void matrix_to_vector_product(size_t rows, size_t cols, double matrix[static rows][cols], double vector[static cols], double result[static rows])`**  
+  Multiplies a matrix by a vector. For each row of the matrix, it computes the dot product with the vector, yielding a result vector.
+
+- **`void gaussian_elimination(size_t n, double matrix[static n][n+1], double result[static n])`**  
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
   Solves a system of linear equations provided in augmented matrix form. The process involves:
   - **Forward Elimination:** Transforming the matrix into an upper triangular form.
   - **Back-Substitution:** Computing the solution vector from the triangular matrix.
 
 - **Utility Functions:**  
+<<<<<<< HEAD
   - `print_vector`: Prints the elements of a vector.
   - `print_matrix`: Prints a 2D array by printing each row as a vector.
 
 The `main` function demonstrates these functions by:
+=======
+  - **`void print_vector(size_t size, double vector[static size])`**: Prints the elements of a vector.
+  - **`void print_matrix(size_t rows, size_t cols, double matrix[static rows][cols])`**: Prints a 2D array by printing each row as a vector.
+
+The **`main`** function demonstrates these functions by:
+>>>>>>> 36bb1c3a781efb1460eb2b439de84c69cea2d26d
 1. Computing and printing the vector-to-vector product of two 3-element vectors.
 2. Performing a matrix-to-vector multiplication with a 4x3 matrix and a 3-element vector.
 3. Solving a system of 3 linear equations via Gaussian elimination and verifying the solution with a check matrix multiplication.

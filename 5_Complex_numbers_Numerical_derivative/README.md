@@ -27,13 +27,13 @@ Here, a small step size \( h = 1 \times 10^{-6} \) is used, which provides a goo
 
 ## Key Functions
 
-- **`ff` (Real Derivative):**  
+- **`double ff(double x, double (*F)(double))`**  
   This function approximates the derivative of a real-valued function using the central difference method. Although provided for reference, it plays no direct role in this complex analysis challenge.
 
-- **`ffc` (Complex Derivative):**  
+- **`double complex ffc(double complex x, double complex (*F)(double complex))`**  
   This function extends the central difference formula to functions in the complex domain. It takes a complex number `x` and a function pointer (`F`) that accepts and returns `double complex` values, then returns the approximated derivative at `x`.
 
-- **`main` Function:**  
+- **`main`**  
   The `main` function defines a complex number `z` (set to \( \pi/4 + i\pi/4 \) using the `CMPLX` macro) and computes both the numerical and exact derivatives for `csin`, `ccos`, and `csqrt`. The results are printed by separating the real and imaginary parts using the `creal` and `cimag` functions.
 
 ## Compilation and Running the Program

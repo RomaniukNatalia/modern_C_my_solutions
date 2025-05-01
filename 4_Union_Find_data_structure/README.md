@@ -25,21 +25,20 @@ Union-Find is a powerful structure for managing partitions of a set. Each elemen
 
 The implementation provides these functions:
 
-- **`initialize`**  
+- **`void initialize(size_t parent[], size_t n)`**  
   Sets up an array so that each element is its own parent, representing a singleton partition.
 
-- **`find`**  
+- **`size_t find(size_t parent[], size_t i)`**  
   Recursively locates and returns the representative (root) of the set containing a given element.
 
-- **`find_replace`**  
+- **`void find_replace(size_t parent[], size_t i)`**  
   Walks the path up to the root and updates all entries so that they point directly to the root. This effectively flattens the tree along that path.
 
-- **`find_compress`**  
+- **`void find_compress(size_t parent[], size_t i)`**  
   Similarly compresses the path from a given element to its root by updating the intermediate pointers, reducing future lookup times.
 
-- **`union_sets`**  
+- **`void union_sets(size_t parent[], size_t x, size_t y)`**  
   Merges the subsets containing two elements by linking their roots. Depending on the union sequence, path compression techniques help keep the trees shallow. This implementation uses a combination of `find_replace` and an optional `find_compress` to keep the trees short.
-
 
 ## Files Overview
 

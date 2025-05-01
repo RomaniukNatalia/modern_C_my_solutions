@@ -10,21 +10,21 @@ This project demonstrates how to compute the numerical derivative of a function 
 
 The main components of this project are:
 
-- **`ff` function:**  
-  Implements the central difference formula to approximate the derivative. It accepts a value `x` and a pointer to the function `F` for which the derivative is to be computed. A small step size (`h = 1e-6`) is used to ensure a close approximation.
+- **`double ff(double x, double (*F)(double))`**  
+  Function implements the central difference formula to approximate the derivative. It accepts a value `x` and a pointer to the function `F` for which the derivative is to be computed. A small step size (`h = 1e-6`) is used to ensure a close approximation.
   
-- **`main` function:**  
+- **`main` function**  
   Demonstrates the use of `ff` by computing the derivative for three functions at `x = π/4`:
   - For `sin(x)`, it compares the numerical derivative with the exact derivative, `cos(x)`.
   - For `cos(x)`, it compares the numerical derivative with the exact derivative, `-sin(x)`.
   - For `sqrt(x)`, it compares the numerical derivative with the exact derivative, `1/(2√(x))`.
 
 The central difference formula used is:
-  
+```Latex
 \[
 \text{derivative} \approx \frac{F(x + h) - F(x - h)}{2h}
 \]
-
+```
 This method offers a balanced approach by considering the function values on both sides of the point `x`.
 
 ## Compilation and Running the Program

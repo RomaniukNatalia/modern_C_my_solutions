@@ -8,7 +8,7 @@ on the path to the root to point directly to the root. The find_compress functio
 compresses the path to the root by updating all parent entries to the root element. 
 Finally, the union_sets function merges the sets containing two given elements using 
 find_replace and find_compress
-See Example from P.13 https://www.cs.princeton.edu/courses/archive/spr08/cos226/lectures/01UnionFind.pdf
+See Example P.8 of https://www.cs.princeton.edu/courses/archive/spr08/cos226/lectures/01UnionFind.pdf
 */
 #include <stddef.h>
 #include <limits.h>
@@ -54,11 +54,12 @@ void union_sets(size_t parent[], size_t x, size_t y) {
     size_t root_y = find(parent, y);
     if (root_x != root_y) {
         parent[root_x] = root_y;
+        //find_compress(parent, x);
      }    
 }
 
 int main() {
-    const size_t n = 10;
+    const size_t n = 9;
     size_t parent[n];
 
     initialize(parent, n);
@@ -67,79 +68,67 @@ int main() {
     for (size_t i = 0; i < n; i++) {
         printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
     }
-    // Example usage See P.13 of https://www.cs.princeton.edu/courses/archive/spr08/cos226/lectures/01UnionFind.pdf
-    union_sets(parent, 3, 4);
-    printf("\n==========\nAfter union(3,4) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
+    /*
+    (6---5---1)  (2---3---4)    (0---8)
+                      |
+                      7
+    */
 
-    union_sets(parent, 4, 9);
-    printf("\n==========\nAfter union(4,9) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
-    union_sets(parent, 8, 0);
-    printf("\n==========\nAfter union(8,0) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
+    // Example usage See Example P.8 of https://www.cs.princeton.edu/courses/archive/spr08/cos226/lectures/01UnionFind.pdf
+    union_sets(parent, 6, 5);
+    union_sets(parent, 5, 1);
     union_sets(parent, 2, 3);
-    printf("\n==========\nAfter union(2,3) operation:\n");
+    union_sets(parent, 3, 4);
+    union_sets(parent, 3, 7);
+    union_sets(parent, 0, 8);
+    printf("\n\nAfter union operations:\n");
     // Print the parent array
     for (size_t i = 0; i < n; i++) {
         printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
     }
 
-    union_sets(parent, 5, 6);
-    printf("\n==========\nAfter union(5,6) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
-    union_sets(parent, 5, 9);
-    printf("\n==========\nAfter union(5,9) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
-    union_sets(parent, 7, 3);
-    printf("\n==========\nAfter union(7,3) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
+    /*
+    (6---5---1)  (2---3---4---8)
+                      |       |
+                      7       0
+    */
     union_sets(parent, 4, 8);
-    printf("\n==========\nAfter union(4,8) operation:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
 
-    union_sets(parent, 6, 1);
-    printf("\n===========\nAfter union operations:\n");
-    // Print the parent array
-    for (size_t i = 0; i < n; i++) {
-        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
-    }
-
+    printf("\n\nAfter union(4,8) operation:\n");
     
+    for (size_t i = 0; i < n; i++) {
+        printf("Element %zu -> Parent: %zu -> Root: %zu\n", i, parent[i], find(parent, i));
+    }
+
     //Example usage of find() for element 3
     printf("\n\nfind() for element 3, the root is: %zu\n", find(parent, 3));
     printf("\n\nfind() for element 8, the root is: %zu\n", find(parent, 8));
     return 0;
 }
 
- 
-      
+/*
+Let the subset {0, 1, .. 9} be represented as below and find() is called
+for element 3.
+             9
+         /   |   \  
+        4    5    6
+       /         /  \
+      0         7    8
+     /        
+    3
+   / \         
+  1   2
+When find() is called for 3, we traverse up and find 9 as representative
+of this subset. With path compression, we also make 3 and 0 as the child of 9 so 
+that when find() is called next time for 0, 1, 2 or 3, the path to root is reduced.
+
+        --------9-------
+      /   /    /  \      \
+     0   4    5    6       3 
+                  /  \    /  \
+                 7    8   1   2
+*/
+
 /*
 Union-Find problem deals with the representation of partitions over a base set. 
 We will identify the elements of the base set using the numbers 0, 1, ... and 

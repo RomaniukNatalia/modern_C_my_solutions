@@ -57,6 +57,7 @@ This example demonstrates the usage of the Union-Find implementation with union 
 
 Let the subset {0, 1, .. 9} be represented as below and find() is called
 for element 3.
+```plaintext
              9
          /   |   \  
         4    5    6
@@ -66,16 +67,18 @@ for element 3.
     3
    / \         
   1   2
+```
 When find() is called for 3, we traverse up and find 9 as representative
 of this subset. With path compression, we also make 3 and 0 as the child of 9 so 
 that when find() is called next time for 0, 1, 2 or 3, the path to root is reduced.
+```plaintext
 
         --------9-------
       /   /    /  \      \
      0   4    5    6       3 
                   /  \    /  \
                  7    8   1   2
-*/
+```
 
 ### 2. 4_Union_Find_data_structure_13.c
 

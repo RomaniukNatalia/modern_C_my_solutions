@@ -7,11 +7,11 @@ This project demonstrates how to approximate `π` using the BBP formula in C. Th
 ## Overview
 
 The core idea behind this program is to approximate `π` using the following series expansion (the BBP formula):
-
+```Latex
 \[
 \pi = \sum_{k=0}^{n-1} \frac{1}{16^k} \left( \frac{4}{8k+1} - \frac{2}{8k+4} - \frac{1}{8k+5} - \frac{1}{8k+6} \right)
 \]
-
+```
 - **Function `compute_pi`:**  
   This function iterates `n` times (where `n` corresponds to the desired precision or number of terms in the series) and sums the terms of the series to compute an approximation for π. The use of `pow(16, k)` in each term underscores the algorithm's reliance on powers of 16 to scale contributions for each term.
 

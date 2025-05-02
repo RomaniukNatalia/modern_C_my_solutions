@@ -1,4 +1,4 @@
-**Challenge 4 (Complex numbers).** *Can you extend the derivative ([Challenge 2](https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/2_Numerical_derivative)) to the complex domain: that is, functions that receive and return double complex values?*
+**Challenge 5 (Complex numbers).** *Can you extend the derivative ([Challenge 2](https://github.com/RomaniukNatalia/modern_C_my_solutions/tree/main/2_Numerical_derivative)) to the complex domain: that is, functions that receive and return double complex values?*
 
 # Complex Numbers Numerical Derivative
 
